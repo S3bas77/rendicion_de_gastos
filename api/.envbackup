@@ -1,0 +1,89 @@
+# Configuración de la base de datos
+
+#DB_HOST=db
+#DB_PORT=5432
+DB_HOST=192.168.0.167
+DB_PORT=5434
+DB_USER=admin
+DB_PASSWORD=admin
+DB_NAME=gotestdb
+
+# Configuración de correo SMTP
+EMAIL_HOST=mail.myapps.bo
+EMAIL_PORT=465
+EMAIL_USER=noreply@myapps.bo
+EMAIL_PASSWORD=sb6+3vchj11e
+EMAIL_FROM=noreply@myapps.bo
+
+# JWT
+JWT_SECRET=kz1c0KViU1QD
+JWT_ISSUER=myapps-api
+JWT_EXPIRY=24h
+
+# Configuración de RabbitMQ
+RABBITMQ_HOST=192.168.0.167
+#RABBITMQ_HOST=rabbitmq
+RABBITMQ_PORT=5672
+RABBITMQ_USER=admin
+RABBITMQ_PASSWORD=admin
+
+
+# Configuracion de Kieserver
+#KIESERVER_BASEURL=http://192.168.0.167:8080
+KIESERVER_BASEURL=http://192.168.0.167:8080
+KIESERVER_PATH=/kie-server
+KIESERVER_SERVICE_PATH=/kie-server/services/rest/server
+KIESERVER_SERVICE_PATH_CONTAINER=/kie-server/services/rest/server/containers
+KIESERVER_SERVICE_PATH_QUERIES=/kie-server/services/rest/server/queries
+KIESERVER_USER=wbadmin
+KIESERVER_PASS=wbadmin
+KIESERVER_TIMEOUT=5s
+
+# Configuracion de SAP Business One
+SAP_BUSINESS_ONE_BASEURL=http://192.168.0.167:3000
+SAP_BUSINESS_ONE_PATH_MORA=/mora_cliente
+SAP_BUSINESS_ONE_PATH_CLIENTE=/cliente
+SAP_BUSINESS_ONE_PATH_EMPLEADO=/empleado
+
+#Redis
+REDIS_HOST=192.168.0.167
+#REDIS_HOST=redis
+REDIS_PORT=6379
+REDIS_PASSWORD=TuPasswordSegura123
+REDIS_DB=0
+REDIS_TTL=10m
+REDIS_SUBSCRIBE=cron:reload
+
+#GOTENBERG_URL=http://gotenberg:3000
+GOTENBERG_URL=http://192.168.0.167:3000
+TEMPLATES_DIR=templates
+
+
+# Configuración de MinIO
+#MINIO_ENDPOINT=minio:9000
+MINIO_ENDPOINT=192.168.0.167:9000
+MINIO_ACCESS_KEY=appuser
+MINIO_SECRET_KEY=appsecret123
+MINIO_REGION=us-east-1
+MINIO_BUCKET=adjuntos
+MINIO_USE_SSL=false
+# Para que las URLs presignadas usen el host accesible desde fuera de Docker
+PUBLIC_MINIO_ENDPOINT=http://192.168.0.167:9000
+
+
+
+AUTH_ENDPOINT= http://192.168.0.167:8085/auth/headers
+AUTH_AUTORIZATION= 'Basic d29ya2VyLXJlbmRpY2lvbjpwcnVlYmE='
+AUTH_METHOD=POST
+
+
+SAP_DISBURSEMENT_PATH=/b1s/v1/VendorPayments
+SAP_DISBURSEMENT_METHOD=POST
+SAP_DISBURSEMENT_FORMAT_DATE='2006-01-02T15:04:05Z'
+
+
+
+SAP_CANCEL_DISBURSEMENT_PATH=/b1s/v1/VendorPayments(%s)/Cancel
+SAP_CANCEL_DISBURSEMENT_METHOD=
+
+OPENTELEMETRY_COLLECTOR_URL=192.168.0.167:4317

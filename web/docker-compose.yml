@@ -1,0 +1,18 @@
+#version: '3.8'
+
+services:
+  web:
+    container_name: web-emba
+    build: .
+    ports:
+      - '4443:443'
+    # environment:
+    #  - VITE_KEYCLOAK_REALM=myapps
+    #  - VITE_KEYCLOAK_CLIENT_ID=web-myapps-jbpm
+    #  - VITE_KEYCLOAK_REDIRECT_URI=https://localhost:4443/login
+    #  - VITE_KEYCLOAK_LOGOUT_REDIRECT_URI=https://localhost:4443/login
+    #      - VITE_API_MYAPPS_URL=https://jbpmdev.myapps.bo/
+    volumes:
+      - .:/app
+      - ./certs:/etc/nginx/certs:ro
+    restart: always

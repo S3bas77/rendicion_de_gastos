@@ -1,0 +1,300 @@
+{
+	"info": {
+		"_postman_id": "fb5d63f7-78b6-4147-962a-3863edeb331e",
+		"name": "Autenticación Moreno",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "1129598"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "username",
+							"value": "worker-rendicion",
+							"type": "string"
+						},
+						{
+							"key": "password",
+							"value": "prueba",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"name\": \"TM API Token\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/auth/headers",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"headers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "prueba",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "api-rendicion",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"TM API Token\",\r\n  \"type\": \"rest\",\r\n  \"url\": \"https://apinewtm.com\",\r\n  \"method\": \"POST\",\r\n  \"path\": \"/api/auth/token\",\r\n  \"headers\": {\r\n    \"Accept\": \"application/json\",\r\n    \"origin\": \"https://azure-function.timemanagerweb.com\",\r\n    \"User-Agent\": \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36\",\r\n    \"tenant-name\": \"pruebas-dos\",\r\n    \"Content-Type\": \"application/json\"\r\n  },\r\n  \"body\": {\r\n    \"username\": \"integraciones@emba.bo\",\r\n    \"password\": \"t$Imzb4nG@74^\"\r\n  },\r\n  \"token_field\": \"token\",\r\n  \"tls_insecure\": false,\r\n  \"default_content_type\": \"application/json\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/auth/sources",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"sources"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Listar",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "prueba",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "api-rendicion",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/auth/sources?page=1&page_size=20",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"sources"
+					],
+					"query": [
+						{
+							"key": "q",
+							"value": "sap",
+							"disabled": true
+						},
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "page_size",
+							"value": "20"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener Detalle",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "prueba",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "api-rendicion",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/auth/sources/4",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"sources",
+						"4"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Actualizar",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "prueba",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "api-rendicion",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"SAP Login Prod\",\r\n  \"type\": \"rest\",\r\n  \"url\": \"https://200.105.166.26:50000\",\r\n  \"method\": \"POST\",\r\n  \"path\": \"/b1s/v1/Login\",\r\n  \"headers\": {\r\n    \"Accept\": \"application/json\",\r\n    \"Content-Type\": \"application/json\"\r\n  },\r\n  \"body\": {\r\n    \"CompanyDB\": \"SBOEMBASRL\",\r\n    \"UserName\": \"manager\",\r\n    \"Password\": \"Exx4321.\"\r\n  },\r\n  \"token_field\": \"SessionId\",\r\n  \"tls_insecure\": true\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/auth/sources/4",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"sources",
+						"4"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eliminar",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "prueba",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "api-rendicion",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/auth/sources/8",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"sources",
+						"8"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Metrica",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "username",
+							"value": "worker-rendicion",
+							"type": "string"
+						},
+						{
+							"key": "password",
+							"value": "prueba",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/admin/consumption",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"admin",
+						"consumption"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

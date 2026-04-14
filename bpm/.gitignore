@@ -1,0 +1,26 @@
+# === Carpetas locales del proyecto ===
+/postgres_data/
+/repositories/
+
+# === IntelliJ IDEA ===
+/.idea/
+/out/
+*.iml
+
+# === VS Code ===
+/.vscode/
+
+# === Archivos del sistema (opcional recomendado) ===
+.DS_Store
+Thumbs.db
+
+# === Dependencias comunes (opcional, si aplica) ===
+node_modules/
+dist/
+.cache/
+.temp/
+
+# === Java / Maven / Gradle (si aplica) ===
+target/
+.build/
+.gradle/

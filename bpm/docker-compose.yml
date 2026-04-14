@@ -1,0 +1,86 @@
+version: "2.4"
+services:
+  jbpm_db:
+    mem_limit: 4g
+    image: postgres:14
+    container_name: jbpm_db
+    restart: always
+    environment:
+      POSTGRES_DB: bpmdb
+      POSTGRES_USER: bpmuser
+      POSTGRES_PASSWORD: bpmPass123
+    ports:
+      - "5435:5432" # solo para debug desde fuera
+    volumes:
+      - jbpm_pgdata:/var/lib/postgresql/data
+    networks:
+      - network_emba
+    # Tuning PostgreSQL para mejor tiempo de respuesta
+    command:
+      - "postgres"
+      # Memoria: ~25% del RAM del contenedor (ajustar si limitas memory)
+      - "-c"
+      - "shared_buffers=256MB"
+      - "-c"
+      - "effective_cache_size=768MB"
+      - "-c"
+      - "work_mem=16MB"
+      - "-c"
+      - "maintenance_work_mem=128MB"
+      # Menos I/O en checkpoints
+      - "-c"
+      - "checkpoint_completion_target=0.9"
+      - "-c"
+      - "wal_buffers=16MB"
+      # Si el disco es SSD, descomenta la siguiente línea
+      # - "-c"
+      # - "random_page_cost=1.1"
+      # Conexiones (debe ser >= pool de JBPM)
+      - "-c"
+      - "max_connections=100"
+    # Opcional: limita RAM del contenedor y ajusta shared_buffers acorde
+    # deploy:
+    #   resources:
+    #     limits:
+    #       memory: 1G
+
+  jbpm:
+    mem_limit: 4g
+    image: jboss/jbpm-server-full:7.61.0.Final
+    container_name: jbpm_server
+    restart: always
+    environment:
+      # Que el propio jbpm configure Postgres
+      JBPM_DB_DRIVER: postgres
+      JBPM_DB_HOST: jbpm_db
+      JBPM_DB_PORT: 5432
+      JBPM_DB_NAME: bpmdb
+      JBPM_DB_USER: bpmuser
+      JBPM_DB_PASSWORD: bpmPass123
+
+      # JVM tuning para mejor tiempo de respuesta (ajustar -Xmx según RAM del host)
+      JAVA_OPTS: >-
+        -Xms1024m -Xmx2048m
+        -XX:MetaspaceSize=256m -XX:MaxMetaspaceSize=512m
+        -XX:+UseG1GC
+        -XX:MaxGCPauseMillis=200
+        -XX:InitiatingHeapOccupancyPercent=45
+        -XX:+ParallelRefProcEnabled
+        -Djava.net.preferIPv4Stack=true
+        -Dorg.kie.server.persistence.ds=java:jboss/datasources/jBPMXADS
+        -Dorg.kie.server.persistence.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+    ports:
+      - "8083:8080"
+      - "8002:8001" # git interno si lo quieres ver
+    depends_on:
+      - jbpm_db
+    networks:
+      - network_emba
+
+volumes:
+  jbpm_pgdata: {}
+
+networks:
+  network_emba:
+    external: true

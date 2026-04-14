@@ -1,0 +1,42 @@
+# --- Go / builds ---
+bin/
+build/
+dist/
+tmp/
+*.exe
+*.test
+*.out
+*.cover
+coverage/
+profile.out
+
+# Si usas go workspaces
+go.work
+go.work.sum
+
+# --- Logs ---
+*.log
+
+# --- Entornos (.env) ---
+.env
+
+!.env.example   # deja solo el ejemplo versionado
+
+# --- Certificados (si usas HTTPS del servicio) ---
+certs/
+!certs/.keep    # archivo vacío para mantener la carpeta
+
+# --- Docker ---
+docker-compose.override.yml
+*.pid
+
+# --- IDE / SO ---
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# --- Datos locales (si montas volúmenes en dev) ---
+pgdata/
+redis-data/

@@ -1,0 +1,130 @@
+-- +goose Up
+-- +goose StatementBegin
+
+-- ===========================================
+-- MIGRATE: Inserción de usuarios y asignación a grupos
+-- ===========================================
+
+
+
+-- 3️⃣ Copiar empleados a tabla de usuarios
+INSERT INTO public.usuario
+(
+    tipo,
+    sap_codigo_empleado,
+    username,
+    pass,
+    nombre_completo,
+    correo,
+    fecha_validez,
+    ultimo_inicio,
+    estado,
+    user_created,
+    business_unit_id
+)
+SELECT
+    'empleado',
+    e.employee_sap_code,
+    e.full_name,
+    '$2a$10$rLIW/8e.AzFYcJqwjl.PAehzTQe3ilPMp8FkvehIGuLlOXEG9uYu6',
+    e.full_name,
+    e.mail,
+    '2029-12-31 20:00:00.000',
+    '2025-08-20 11:23:11.696',
+    'A',
+    'system',
+    1
+FROM employees e
+WHERE e.employee_sap_code IN ('E3360143','E3354258');
+
+-- Copiar clientes a tabla de usuarios
+
+INSERT INTO public.usuario
+(
+    tipo,
+    sap_codigo_empleado,
+    username,
+    pass,
+    nombre_completo,
+    correo,
+    fecha_validez,
+    ultimo_inicio,
+    estado,
+    user_created,
+    business_unit_id
+)
+SELECT
+    'cliente',
+    sc.customer_sap_code,
+    sc.customer_name,
+    '$2a$10$lqAx4Du9klEi6EyEhPHCduW0M8ONdcCmt0dd1g3PBT0zMfvXDqdMu',
+    sc.contact_name,
+    sc.contact_email,
+    '2029-12-31 20:00:00.000',
+    '2025-08-20 11:23:11.696',
+    'A',
+    'system',
+    1
+FROM sap_customers sc
+WHERE sc.contact_email IS NOT NULL;
+
+
+-- 5️⃣ Asignar todos los empleados a todos los grupos excepto grupo 8
+INSERT INTO public.usuario_grupo
+(
+    usuario_id,
+    grupo_id,
+    estado,
+    user_created,
+    date_created,
+    user_updated,
+    date_updated
+)
+SELECT
+    u.id,
+    g.id,
+    'A',
+    'system',
+    '2025-08-20 14:15:09.350',
+    NULL,
+    '2025-08-20 14:15:09.350'
+FROM usuario u
+         CROSS JOIN grupos g
+WHERE u.tipo = 'empleado'
+  AND g.id != 8;
+
+-- Asignar todos los clientes al grupo 8
+INSERT INTO public.usuario_grupo
+(
+    usuario_id,
+    grupo_id,
+    estado,
+    user_created,
+    date_created,
+    user_updated,
+    date_updated
+)
+SELECT
+    u.id,
+    8,
+    'A',
+    'system',
+    '2025-08-20 14:15:09.350',
+    NULL,
+    '2025-08-20 14:15:09.350'
+FROM usuario u
+WHERE u.tipo = 'cliente';
+
+
+update public.employees set manager_id=10;
+
+update suppliers     set  bank_name ='BNB', bank_account= random();
+update employees     set  bank_name ='BNB', bank_account= random();
+
+-- +goose StatementEnd
+
+-- +goose Down
+-- +goose StatementBegin
+
+
+-- +goose StatementEnd

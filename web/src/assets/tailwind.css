@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+@import 'tailwindcss-primeui';
+@import 'tailwindcss/utilities';
+
+@custom-variant dark (&:where(.app-dark, .app-dark *));
+
+@layer components {
+    .fixed-buttons-form {
+        @apply bg-surface-50
+       
+      dark:bg-surface-500
+      fixed
+      left-0
+      mb-2
+      md:ml-0
+      md:mr-0
+      md:mt-0
+      md:static
+      mr-8
+      mt-16
+      rounded-2xl
+      right-0
+      top-0
+      z-50;
+    }
+
+    .fixed-buttons-list {
+        @apply bg-surface-50
+      dark:bg-surface-500
+      fixed
+      left-0
+      mb-2
+      ml-8
+      md:ml-0
+      md:mr-0
+      md:mt-0
+      md:static
+      mr-8
+      mt-16
+      rounded-2xl
+      right-0
+      top-0
+      z-50;
+    }
+}

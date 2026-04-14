@@ -1,0 +1,32 @@
+.layout-main-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: space-between;
+    padding: 4rem 2rem 0 2rem;
+    transition: margin-left var(--layout-section-transition-duration);
+}
+/*
+.layout-main {
+    flex: 1 1 auto;
+    padding-bottom: 2rem;
+}
+.layout-main {
+    flex: 1 1 auto;
+    padding-bottom: 2rem;
+}
+
+.layout-main {
+    zoom: 0.9;
+}
+
+.layout-topbar {
+    zoom: 0.9;
+}
+.layout-sidebar {
+    zoom: 0.9;
+}
+.p-dialog {
+    zoom: 0.9;
+}
+*/

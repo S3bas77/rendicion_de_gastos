@@ -1,0 +1,17 @@
+# Go
+**/*.test
+**/*.out
+/build
+/bin
+/tmp
+
+# VCS / OS
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+
+# Certs locales (si los guardas en repo, ajústalo)
+certs/*
+!certs/.keep

@@ -1,0 +1,126 @@
+/* You can add global styles to this file, and also import other style files */
+@use 'primeicons/primeicons.css';
+@use '@/assets/tailwind.css';
+@use '@/assets/layout/layout.scss';
+@use '@/assets/demo/demo.scss';
+@use '@/assets/fonts/lato.css';
+
+:root {
+    .p-inputtext {
+        --p-inputtext-padding-x: 0.65rem;
+        --p-inputtext-padding-y: 0.65rem;
+        --p-inputtext-border-radius: 0.65rem;
+        --p-inputgroup-addon-border-radius: 0.65rem;
+    }
+
+    .p-inputtext:disabled {
+        --p-inputtext-disabled-background: var(--p-surface-100);
+    }
+    .p-select.p-disabled {
+        background: var(--p-surface-100);
+    }
+    .p-inputtext:enabled:focus {
+        --p-inputtext-focus-ring-shadow: 0 0 0 0.1rem var(--p-primary-100);
+    }
+    .p-button {
+        --p-button-border-radius: 0.65rem;
+        --p-button-padding-x: 0.65rem;
+        --p-button-padding-y: 0.65rem;
+    }
+    .p-select {
+        --p-select-border-radius: 0.75rem;
+    }
+    .p-select-label {
+        --p-select-padding-x: 0.75rem;
+        --p-select-padding-y: 0.75rem;
+    }
+    .p-multiselect {
+        --p-multiselect-border-radius: 0.75rem;
+    }
+    .p-multiselect-label {
+        --p-multiselect-padding-x: 0.75rem;
+        --p-multiselect-padding-y: 0.75rem;
+    }
+    .p-textarea {
+        --p-textarea-border-radius: 0.75rem;
+        --p-textarea-padding-x: 0.75rem;
+        --p-textarea-padding-y: 0.75rem;
+    }
+    .p-textarea:enabled:focus {
+        --p-textarea-focus-ring-shadow: 0 0 0 0.1rem var(--p-primary-100);
+    }
+    .p-datatable-header-cell {
+        padding: 1rem;
+        background: var(--p-surface-50);
+    }
+    .p-datatable-header-cell.p-datatable-frozen-column {
+        background: var(--p-surface-50);
+    }
+    .p-datatable-column-title,
+    .p-datatable-sort-icon,
+    .p-datatable-sort-badge {
+        margin-top: -1px;
+    }
+    .p-tab,
+    .p-tabview-tablist-item {
+        font-weight: 500;
+        font-size: 1rem;
+    }
+    .p-tabview-tablist-item > a {
+        font-weight: 500;
+        font-size: 1rem;
+    }
+
+    .p-tab-active,
+    .p-tabview-tablist-item-active {
+        font-size: 1rem;
+        font-weight: 600;
+        --p-tabs-tab-active-color: var(--p-surface-700);
+        color: var(--p-tabs-tab-active-color);
+    }
+
+    .p-tabview-tablist-item-active > a {
+        color: var(--p-tabs-tab-active-color);
+        font-weight: 600;
+    }
+
+    .p-tablist-active-bar,
+    .p-tabview-ink-bar {
+        height: 2.5px !important;
+        background: #7c7c7c;
+    }
+    .p-togglebutton.p-togglebutton-checked {
+        color: var(--p-surface-700);
+    }
+    .p-datatable-header {
+        /* var(--p-datatable-header-cell-border-color) */
+    }
+    .p-datatable-tbody > tr > td {
+        --p-datatable-body-cell-padding: 0.45rem 0.65rem;
+    }
+    .p-fileupload-basic {
+        align-items: center;
+        justify-content: start;
+    }
+    .p-datatable-header-cell {
+        padding: 0.85rem 0.65rem;
+    }
+    .p-datatable-footer {
+        border-style: none;
+    }
+    .p-accordionheader {
+        background: var(--p-surface-50) !important;
+        /*margin-bottom: 10px;*/
+    }
+    .rendicion-acordion-content > .p-accordioncontent-content {
+        padding: 0 !important;
+    }
+
+    .rendicion-acordion-content {
+        margin-bottom: 2rem;
+    }
+    .p-paginator-content .p-select-label {
+        --p-select-padding-x: 0.45rem;
+        --p-select-padding-y: 0.45rem;
+    }
+}

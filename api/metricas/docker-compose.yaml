@@ -1,0 +1,122 @@
+version: '3.8'
+
+# Definición del driver de logs (json-file)
+x-logging:
+  &default-logging
+  driver: "json-file"
+  options:
+    max-size: "1m"
+    max-file: "1"
+    tag: "{{.Name}}"
+
+services:
+  # El servicio nginx-app ha sido eliminado.
+  
+  grafana:
+    image: grafana/grafana:12.2.2
+    container_name: grafana
+    ports:
+      - 3001:3000
+    volumes:
+      - ./config/grafana/datasources/grafana.yaml:/etc/grafana/provisioning/datasources/datasources.yaml
+      - ./config/grafana/plugins/app.yaml:/etc/grafana/provisioning/plugins/app.yaml
+      - grafana-data:/var/lib/grafana # Persistencia de la BD interna
+      # [RESTAURADO] Persistencia avanzada y plugins: Usaremos el volumen 'grafana-plugins' 
+      - grafana-plugins:/var/lib/grafana/plugins # <--- REQUERIDO PARA INSTALAR PLUGINS SIN ERROR DE PERMISOS
+      - ./config/grafana/dashboards:/var/lib/grafana/dashboards
+      
+    environment:
+      # Seguridad: Desactivar anónimo y forzar inicio de sesión
+      - GF_AUTH_ANONYMOUS_ENABLED=false 
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_FEATURE_TOGGLES_ENABLE=accessControlOnCall lokiLogsDataplane
+      - GF_INSTALL_PLUGINS=https://storage.googleapis.com/integration-artifacts/grafana-lokiexplore-app/grafana-lokiexplore-app-latest.zip;grafana-lokiexplore-app
+    networks:
+      - network_emba
+    logging: *default-logging
+    restart: unless-stopped
+    labels:
+      logging: "promtail"
+      logging_jobname: "containerlogs"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  loki:
+    image: grafana/loki:3.2.1
+    container_name: loki
+    ports:
+      - 3100:3100
+    command: -config.file=/etc/loki/loki.yaml
+    volumes:
+      - ./config/loki/loki.yaml:/etc/loki/loki.yaml
+      # [CAMBIO] Usaremos Bind Mount (carpeta en la raíz) si esa es tu preferencia
+      # Cambiar de 'loki-data' a './loki-data' si deseas una carpeta local, y viceversa si quieres volumen administrado.
+      - ./loki-data:/loki # Persistencia de logs e índices (Bind Mount)
+    networks:
+      - network_emba
+    logging: *default-logging
+    restart: unless-stopped
+    labels:
+      logging: "promtail"
+      logging_jobname: "containerlogs"
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+
+  promtail:
+    image: grafana/promtail:3.2.1
+    container_name: promtail
+    volumes:
+      - ./config/promtail/promtail.yaml:/etc/promtail/docker-config.yaml
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro 
+      - /var/run/docker.sock:/var/run/docker.sock:ro 
+    command: -config.file=/etc/promtail/docker-config.yaml
+    depends_on:
+      - loki
+    networks:
+      - network_emba
+    logging: *default-logging
+    restart: unless-stopped
+    labels:
+      logging: "promtail"
+      logging_jobname: "promtail"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.2'
+          memory: 64M
+
+  log-generator:
+    image: us-docker.pkg.dev/grafanalabs-global/docker-explore-logs-prod/fake-log-generator:latest
+    container_name: log-generator
+    command: -url http://loki:3100/loki/api/v1/push
+    depends_on:
+      - loki
+    networks:
+      - network_emba
+    logging: *default-logging
+    restart: unless-stopped
+    labels:
+      logging: "promtail"
+      logging_jobname: "log-generator"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.4' # Subido para evitar 'Killed'
+          memory: 128M # Subido para evitar 'Killed'
+
+networks:
+  network_emba:
+    external: true
+    
+volumes:
+  grafana-data: # Volumen administrado por Docker para la BD de Grafana
+  grafana-plugins: # Volumen administrado por Docker para los plugins
+  # Si usas el Bind Mount './loki-data', esta línea se elimina
+  # loki-data:

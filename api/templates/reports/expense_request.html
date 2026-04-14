@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <title>Solicitud de Gasto</title>
+    <style>
+        :root{
+            --ink:#111; --muted:#666; --line:#D8D8D8; --soft:#F7F7F7; --pill:#EFEFEF;
+        }
+
+        @page { size: A4; margin: 12mm; }
+        *{ box-sizing: border-box; }
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10.5pt;
+            color: var(--ink);
+            line-height: 1.32;
+        }
+
+        .doc-title{
+            text-align:center;
+            font-size:15pt;
+            font-weight:700;
+            margin:0 0 5mm 0;
+            letter-spacing:.2px;
+        }
+        .doc-subtitle{
+            text-align:center;
+            margin:0 0 6mm 0;
+            color:var(--muted);
+            font-size:9.5pt;
+        }
+        .divider{
+            height:1px;
+            background:var(--line);
+            margin: 3mm 0 6mm 0;
+        }
+
+        .meta{
+            display:grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap:4mm;
+            margin-bottom:6mm;
+        }
+        .meta-item{
+            display:grid;
+            grid-template-columns:auto 1fr;
+            align-items:center;
+            gap:4px;
+        }
+        .pill{
+            padding:1px 7px;
+            font-weight:600;
+            font-size:9pt;
+            white-space:nowrap;
+        }
+        .meta-value{
+            border:none;
+            background:transparent;
+            border-radius:0;
+            padding:2px 0;
+            font-size:10pt;
+        }
+
+        .section-title{
+            margin: 8mm 0 3mm 0;
+            font-size:11.5pt;
+            font-weight:700;
+            letter-spacing:.3px;
+        }
+
+        .table{
+            width:100%;
+            border:1px solid var(--line);
+            border-radius:8px;
+            border-collapse:separate;
+            border-spacing:0;
+            overflow:hidden;
+        }
+        .table tr + tr{
+            border-top:1px solid var(--line);
+        }
+        .table th,
+        .table td{
+            padding:6px 10px;
+            vertical-align:top;
+        }
+        .table th{
+            width:32%;
+            text-align:right;
+            color:var(--muted);
+            font-weight:700;
+            background:var(--soft);
+            white-space:nowrap;
+        }
+        .table td{
+            background:white;
+        }
+
+        .desc{
+            border:1px solid var(--line);
+            border-radius:8px;
+            background:white;
+            min-height:28mm;
+            padding:8px 10px;
+            white-space:pre-wrap;
+        }
+
+        .items{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:2mm;
+            font-size:9.5pt;
+        }
+        .items th,
+        .items td{
+            border:1px solid var(--line);
+            padding:4px 6px;
+            vertical-align:top;
+        }
+        .items thead th{
+            background:var(--soft);
+            text-align:center;
+            font-weight:700;
+            color:var(--muted);
+        }
+        .items tbody tr:nth-child(even) td{
+            background:#FAFAFA;
+        }
+        .items tbody tr:nth-child(odd) td{
+            background:white;
+        }
+        .items tfoot th,
+        .items tfoot td{
+            background:var(--soft);
+            font-weight:700;
+        }
+
+        .text-center{ text-align:center; }
+        .text-right{ text-align:right; }
+
+        .totals{
+            width:100%;
+            border:1px solid var(--line);
+            border-radius:8px;
+            border-collapse:separate;
+            border-spacing:0;
+            overflow:hidden;
+        }
+        .totals th,
+        .totals td{
+            padding:8px 10px;
+        }
+        .totals th{
+            width:45%;
+            text-align:right;
+            text-transform:uppercase;
+            letter-spacing:.4px;
+            color:var(--muted);
+            background:var(--soft);
+        }
+        .totals .amount{
+            text-align:right;
+            font-weight:700;
+            font-size:11.5pt;
+        }
+
+        .resp{
+            display:grid;
+            grid-template-columns:1fr;
+            gap:3mm;
+        }
+        .resp-item{
+            border:1px solid var(--line);
+            border-radius:8px;
+            padding:7px 10px;
+            background:white;
+            font-size:10pt;
+        }
+        .resp-item b{
+            color:var(--muted);
+        }
+
+        /* Estilo para dos columnas (Datos de Desembolso y Liquidación) */
+        .two-columns {
+            display: flex;
+            gap: 20px; /* Espacio entre las dos columnas */
+            margin-bottom: 6mm;
+        }
+
+        .column {
+            flex: 1; /* Cada columna ocupa el mismo espacio */
+        }
+    </style>
+</head>
+<body>
+
+<h1 class="doc-title">Solicitud de Gasto</h1>
+<p class="doc-subtitle">
+    {{ if .RequestType }}{{ .RequestType.Name }}{{ end }}
+</p>
+<div class="divider"></div>
+
+<div class="meta">
+    <div class="meta-item">
+        <span class="pill">N° Solicitud</span>
+        <div class="meta-value">{{ .RequestNumber }}</div>
+    </div>
+    <div class="meta-item">
+    </div>
+    <div class="meta-item">
+        <span class="pill">Fecha Registro</span>
+        <div class="meta-value">{{ fmtDate .RegisterDate }}</div>
+    </div>
+</div>
+
+<div class="section-title">Datos generales</div>
+<table class="table">
+    <tr>
+        <th>Solicitante</th>
+        <td>{{ if .Employee }}{{ .Employee.FullName }}{{ end }}</td>
+    </tr>
+    <tr>
+        <th>Beneficiario</th>
+        <td>{{ .BeneficiaryName }}</td>
+    </tr>
+    <tr>
+        <th>Cuenta bancaria</th>
+        <td>{{ .BankAccount }}</td>
+    </tr>
+    <tr>
+        <th>Concepto del Gasto</th>
+        <td>
+        {{ if eq .ExpenseType "NoReembolsable" }}
+            {{ if .Beneficiary.Name }}
+                {{ .Beneficiary.Name }} - {{ .Title }}
+            {{ else }}
+                (Sin beneficiario)
+            {{ end }}
+        {{ else if eq .ExpenseType "Reembolsable" }}
+            {{ if .Client.CustomerName }}
+                {{ .Client.CustomerName }} - {{ .Title }}
+            {{ else }}
+                (Sin cliente)
+            {{ end }}
+        {{ else }}
+            (Sin beneficiario)
+        {{ end }}
+    </td>
+    </tr>
+{{ if .Project }}
+<tr>
+    <th>Proyecto</th>
+    <td>{{ .Project.Code }} - {{ .Project.Name }}</td>
+</tr>
+{{ end }}
+</table>
+
+<div class="section-title">Detalle del Gasto</div>
+<div class="desc">{{ nz .Description }}</div>
+
+<div class="two-columns">
+    <div class="column">
+        {{/* ======================= DATOS DE DESEMBOLSO ======================= */}}
+        {{ if .Desembolso }}
+            <div class="section-title">Datos de desembolso</div>
+            <table class="table">
+                <tr>
+                    <th>Fecha desembolso SAP</th>
+                    <td>
+                        {{ if .Desembolso.SapDisbursementsDate }}
+                            {{ fmtDate .Desembolso.SapDisbursementsDate }}
+                        {{ end }}
+                    </td>
+                </tr>
+                {{ if .Desembolso.BankPayment }}
+                <tr>
+                    <th>Fecha pago en banco</th>
+                    <td>
+                        {{ if .Desembolso.BankPaymentDate }}
+                            {{ fmtDate .Desembolso.BankPaymentDate }}
+                        {{ end }}
+                    </td>
+                </tr>
+                {{ end }}
+                <tr>
+                    <th>Banco</th>
+                    <td>{{ nz .Desembolso.BankName }}</td>
+                </tr>
+                <tr>
+                    <th>N° cuenta</th>
+                    <td>{{ nz .Desembolso.AccountNumber }}</td>
+                </tr>
+                <tr>
+                    <th>Medio de pago</th>
+                    <td>{{ nz .Desembolso.PaymentMeans }}</td>
+                </tr>
+                <tr>
+                    <th>Documento de pago</th>
+                    <td>{{ nz .Desembolso.PaymentDocNumber }}</td>
+                </tr>
+                <tr>
+                    <th>Monto desembolsado</th>
+                    <td>
+                        Bs {{ printf "%.2f" .Desembolso.Amount }}
+                    </td>
+                </tr>
+            </table>
+        {{ end }}
+    </div>
+
+    <div class="column">
+        {{/* ======================= LIQUIDACIÓN ======================= */}}
+        {{ if .NroAsientoSAP }}
+            <div class="section-title">Liquidación</div>
+            <table class="table">
+                <tr>
+                    <th>N° Origen</th>
+                    <td>{{ nz .NroAsientoSAP }}</td>
+                </tr>
+                <tr>
+                    <th>N° de Pago Recibido</th>
+                    <td>{{ nz .NroPagoSAP }}</td>
+                </tr>
+                <tr>
+                    <th>Fecha de Liquidación</th>
+                    <td>{{ fmtDate .FCreateSAP }}</td>
+                </tr>
+            </table>
+        {{ end }}
+    </div>
+</div>
+
+
+{{/* Si hay rendición con detalles, mostramos detalle + totales completos */}}
+{{ if and .RendicionCabecera (gt (len .RendicionCabecera.Detalles) 0) }}
+
+    <div class="section-title">Detalle de gastos (rendición)</div>
+    <table class="items">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Tipo respaldo</th>
+                <th>Razón social / NIT</th>
+                <th>N° documento</th>
+                <th>Concepto</th>
+                <th class="text-right">Importe</th>
+                <th>Impuesto</th>
+                <th>Observación</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{ range .RendicionCabecera.Detalles }}
+            <tr>
+                <td class="text-center">
+                    {{ fmtDateT .RespaldoFecha }}
+                </td>
+                <td class="text-center">
+                    {{ nz .RespaldoTipo }}
+                </td>
+                <td>
+                    {{ nz .RespaldoRazonSocial }}
+                    {{ if .RespaldoNIT }} (NIT {{ .RespaldoNIT }}){{ end }}
+                </td>
+                <td class="text-center">
+                    {{ or (nz .RespaldoNumeroFactura) (or (nz .RespaldoNumeroRecibo) (nz .RespaldoNumeroTransaccion)) }}
+                </td>
+                <td>
+                    {{ nz .RespaldoConcepto }}
+                </td>
+                <td class="text-right">
+                    {{ printf "%.2f" .RespaldoImporte }}
+                </td>
+                <td>
+                    {{ nz .Impuesto }}
+                </td>
+                <td>
+                    {{ nz .RespaldoObservacion }}
+                </td>
+            </tr>
+            {{ end }}
+        </tbody>
+
+        {{ if .Totals }}
+        <tfoot>
+            <tr>
+                <th colspan="5" class="text-right">Monto rendido total</th>
+                <td class="text-right">
+                    Bs {{ printf "%.2f" .Totals.Rendido }}
+                </td>
+                <td colspan="2"></td>
+            </tr>
+        </tfoot>
+        {{ end }}
+    </table>
+
+    <div class="section-title">Totales</div>
+    <table class="totals">
+        <tr>
+            <th>Importe recibido</th>
+            <td class="amount">
+                Bs {{ printf "%.2f" .Amount }}
+            </td>
+        </tr>
+        <tr>
+            <th>Monto rendido</th>
+            <td class="amount">
+                {{ if .Totals }}
+                    Bs {{ printf "%.2f" .Totals.Rendido }}
+                {{ else }}
+                    Bs {{ printf "%.2f" .Amount }}
+                {{ end }}
+            </td>
+        </tr>
+        <tr>
+            <th>Saldo a favor</th>
+            <td class="amount">
+                {{ if .Totals }}
+                    {{ if gt0 .Totals.AReembolsar }}
+                        Bs {{ printf "%.2f" .Totals.AReembolsar }}
+                    {{ else }}
+                        Bs {{ printf "%.2f" .Totals.SaldoARendir }}
+                    {{ end }}
+                {{ else }}
+                    Bs 0.00
+                {{ end }}
+            </td>
+        </tr>
+    </table>
+
+{{ else }}
+
+    <div class="section-title">Totales</div>
+    <table class="totals">
+        <tr>
+            <th>Importe</th>
+            <td class="amount">
+                {{ printf "%.2f" .Amount }}
+                {{ if .CurrencyType }}
+                    {{ if .CurrencyType.CurrCode }}{{ .CurrencyType.CurrCode }}{{ else }}{{ .CurrencyType.CurrName }}{{ end }}
+                {{ end }}
+            </td>
+        </tr>
+    </table>
+
+{{ end }}
+
+<div class="section-title">Responsables</div>
+<div class="resp">
+    <div class="resp-item">
+        <b>Propietario:</b>
+        {{ if .UsuarioOwner.NombreCompleto }}{{ .UsuarioOwner.NombreCompleto }}{{ else }}{{ printf "%d" .UsuarioOwner.ID }}{{ end }}
+    </div>
+    <div class="resp-item">
+        <b>Autorizador:</b>
+        {{ if .UsuarioAutorizador }}
+            {{ if .UsuarioAutorizador.NombreCompleto }}
+                {{ .UsuarioAutorizador.NombreCompleto }}
+            {{ else }}
+                {{ .UsuarioAutorizador.Username }}
+            {{ end }}
+        {{ else }}
+            -
+        {{ end }}
+    </div>
+    <div class="resp-item">
+        <b>Asignado a:</b>
+        {{ if .UsuarioAsignado.NombreCompleto }}{{ .UsuarioAsignado.NombreCompleto }}{{ else }}{{ printf "%d" .UsuarioAsignado.ID }}{{ end }}
+    </div>
+</div>
+
+
+
+</body>
+</html>
