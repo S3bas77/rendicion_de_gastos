@@ -1,4 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:9092'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || ''
 const API_VERSION = import.meta.env.VITE_API_VERSION || '/api/v1'
 
 // Exporta una configuración centralizada

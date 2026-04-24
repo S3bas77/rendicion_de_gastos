@@ -25,7 +25,7 @@ export default defineConfig({
         }
     },
     server: {
-        host: 'localhost',
+        host: '0.0.0.0',
         port: 4443,
         https: useHttps
       ? {
